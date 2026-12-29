@@ -1,0 +1,359 @@
+=== Inheritance and access modifiers ===
+Direct superclass of Patient: Person
+Direct superclass of Doctor: Person
+Indirect superclass of both: Object
+Protected id used in subclass methods: P-1, D-4
+Private fields read through getters: Aigerim Nurlanova, 29
+Package-private helper called from Appointment and Department: Dr. Arman Kassymov (Cardiology)
+Overridden Object.toString(): Patient{id=1, name='Aigerim Nurlanova', age=29, diagnosis='Flu', outstandingBalance=5000.0}
+
+=== Abstraction: Person array and Billable interface ===
+ID: 1 | Name: Aigerim Nurlanova | Age: 29
+   Patient code: P-1 | Diagnosis: Flu | Outstanding balance: 5000.0
+ID: 2 | Name: Dias Serikov | Age: 45
+   Patient code: P-2 | Diagnosis: Hypertension | Outstanding balance: 12000.0
+ID: 3 | Name: Madina Abenova | Age: 17
+   Patient code: P-3 | Diagnosis: Fractured wrist | Outstanding balance: 3500.0
+ID: 4 | Name: Arman Kassymov | Age: 41
+   Doctor code: D-4 | Specialization: Cardiology | Salary: 650000.0
+ID: 5 | Name: Laura Bekova | Age: 36
+   Doctor code: D-5 | Specialization: Neurology | Salary: 720000.0
+ID: 6 | Name: Timur Zhaksylykov | Age: 52
+   Doctor code: D-6 | Specialization: Orthopedics | Salary: 800000.0
+Billable reference, charge 100: true
+Billable reference, pay 100: true
+
+=== Validation ===
+ID: 7 | Name: Unknown | Age: 0
+   Patient code: P-7 | Diagnosis: Not assigned | Outstanding balance: 0.0
+ID: 8 | Name: Unknown | Age: 0
+   Doctor code: D-8 | Specialization: Not assigned | Salary: 0.0
+Unique ids: 7 and 8
+setAge(200) accepted: false, age stays 0
+setSalary(-5) accepted: false, salary stays 0.0
+Charge 2000 to 5000: true, balance 7000.0
+Pay 3000 from 7000: true, balance 4000.0
+Pay 5000 from 4000: false, balance 4000.0
+Charge 0: false, charge -10: false, charge NaN: false, pay Infinity: false, balance 4000.0
+Charge that overflows to Infinity: true, false, balance finite: true
+
+=== Relationships: specialization change is visible in the appointment ===
+Before: Cardiology
+After:  Interventional Cardiology
+Appointment: Aigerim Nurlanova -> Dr. Arman Kassymov (Interventional Cardiology)
+ID: 1 | Name: Aigerim Nurlanova | Age: 29
+   Patient code: P-1 | Diagnosis: Flu | Outstanding balance: 5000.0
+ID: 4 | Name: Arman Kassymov | Age: 41
+   Doctor code: D-4 | Specialization: Interventional Cardiology | Salary: 650000.0
+   Date: 2026-12-10 | Time: 09:30 | Room: Room 101
+
+
+===== Hospital Management System =====
+1 - Display all patients
+2 - Display all doctors
+3 - Display departments and their doctors
+4 - Display appointments and their details
+5 - Find a person by ID
+6 - Add a patient charge
+7 - Pay a patient bill
+8 - Update a doctor's specialization
+0 - Exit
+Choose an option: ID: 1 | Name: Aigerim Nurlanova | Age: 29
+   Patient code: P-1 | Diagnosis: Flu | Outstanding balance: 5000.0
+ID: 2 | Name: Dias Serikov | Age: 45
+   Patient code: P-2 | Diagnosis: Hypertension | Outstanding balance: 12000.0
+ID: 3 | Name: Madina Abenova | Age: 17
+   Patient code: P-3 | Diagnosis: Fractured wrist | Outstanding balance: 3500.0
+
+===== Hospital Management System =====
+1 - Display all patients
+2 - Display all doctors
+3 - Display departments and their doctors
+4 - Display appointments and their details
+5 - Find a person by ID
+6 - Add a patient charge
+7 - Pay a patient bill
+8 - Update a doctor's specialization
+0 - Exit
+Choose an option: ID: 4 | Name: Arman Kassymov | Age: 41
+   Doctor code: D-4 | Specialization: Interventional Cardiology | Salary: 650000.0
+ID: 5 | Name: Laura Bekova | Age: 36
+   Doctor code: D-5 | Specialization: Neurology | Salary: 720000.0
+ID: 6 | Name: Timur Zhaksylykov | Age: 52
+   Doctor code: D-6 | Specialization: Orthopedics | Salary: 800000.0
+
+===== Hospital Management System =====
+1 - Display all patients
+2 - Display all doctors
+3 - Display departments and their doctors
+4 - Display appointments and their details
+5 - Find a person by ID
+6 - Add a patient charge
+7 - Pay a patient bill
+8 - Update a doctor's specialization
+0 - Exit
+Choose an option: Department: Heart Center | Doctors: 2
+  1) Dr. Arman Kassymov (Interventional Cardiology)
+ID: 4 | Name: Arman Kassymov | Age: 41
+   Doctor code: D-4 | Specialization: Interventional Cardiology | Salary: 650000.0
+  2) Dr. Laura Bekova (Neurology)
+ID: 5 | Name: Laura Bekova | Age: 36
+   Doctor code: D-5 | Specialization: Neurology | Salary: 720000.0
+Department: Surgery | Doctors: 2
+  1) Dr. Timur Zhaksylykov (Orthopedics)
+ID: 6 | Name: Timur Zhaksylykov | Age: 52
+   Doctor code: D-6 | Specialization: Orthopedics | Salary: 800000.0
+  2) Dr. Arman Kassymov (Interventional Cardiology)
+ID: 4 | Name: Arman Kassymov | Age: 41
+   Doctor code: D-4 | Specialization: Interventional Cardiology | Salary: 650000.0
+
+===== Hospital Management System =====
+1 - Display all patients
+2 - Display all doctors
+3 - Display departments and their doctors
+4 - Display appointments and their details
+5 - Find a person by ID
+6 - Add a patient charge
+7 - Pay a patient bill
+8 - Update a doctor's specialization
+0 - Exit
+Choose an option: Appointment: Aigerim Nurlanova -> Dr. Arman Kassymov (Interventional Cardiology)
+ID: 1 | Name: Aigerim Nurlanova | Age: 29
+   Patient code: P-1 | Diagnosis: Flu | Outstanding balance: 5000.0
+ID: 4 | Name: Arman Kassymov | Age: 41
+   Doctor code: D-4 | Specialization: Interventional Cardiology | Salary: 650000.0
+   Date: 2026-12-10 | Time: 09:30 | Room: Room 101
+Appointment: Dias Serikov -> Dr. Laura Bekova (Neurology)
+ID: 2 | Name: Dias Serikov | Age: 45
+   Patient code: P-2 | Diagnosis: Hypertension | Outstanding balance: 12000.0
+ID: 5 | Name: Laura Bekova | Age: 36
+   Doctor code: D-5 | Specialization: Neurology | Salary: 720000.0
+   Date: 2026-12-11 | Time: 11:00 | Room: Room 204
+Appointment: Madina Abenova -> Dr. Timur Zhaksylykov (Orthopedics)
+ID: 3 | Name: Madina Abenova | Age: 17
+   Patient code: P-3 | Diagnosis: Fractured wrist | Outstanding balance: 3500.0
+ID: 6 | Name: Timur Zhaksylykov | Age: 52
+   Doctor code: D-6 | Specialization: Orthopedics | Salary: 800000.0
+   Date: 2026-12-12 | Time: 14:15 | Room: Room 310
+
+===== Hospital Management System =====
+1 - Display all patients
+2 - Display all doctors
+3 - Display departments and their doctors
+4 - Display appointments and their details
+5 - Find a person by ID
+6 - Add a patient charge
+7 - Pay a patient bill
+8 - Update a doctor's specialization
+0 - Exit
+Choose an option: Enter person ID: ID: 4 | Name: Arman Kassymov | Age: 41
+   Doctor code: D-4 | Specialization: Interventional Cardiology | Salary: 650000.0
+
+===== Hospital Management System =====
+1 - Display all patients
+2 - Display all doctors
+3 - Display departments and their doctors
+4 - Display appointments and their details
+5 - Find a person by ID
+6 - Add a patient charge
+7 - Pay a patient bill
+8 - Update a doctor's specialization
+0 - Exit
+Choose an option: Enter person ID: Error: no person with ID 99.
+
+===== Hospital Management System =====
+1 - Display all patients
+2 - Display all doctors
+3 - Display departments and their doctors
+4 - Display appointments and their details
+5 - Find a person by ID
+6 - Add a patient charge
+7 - Pay a patient bill
+8 - Update a doctor's specialization
+0 - Exit
+Choose an option: Enter patient ID: Enter charge amount: Success: new balance is 7000.0
+
+===== Hospital Management System =====
+1 - Display all patients
+2 - Display all doctors
+3 - Display departments and their doctors
+4 - Display appointments and their details
+5 - Find a person by ID
+6 - Add a patient charge
+7 - Pay a patient bill
+8 - Update a doctor's specialization
+0 - Exit
+Choose an option: Enter patient ID: Enter payment amount: Success: new balance is 4000.0
+
+===== Hospital Management System =====
+1 - Display all patients
+2 - Display all doctors
+3 - Display departments and their doctors
+4 - Display appointments and their details
+5 - Find a person by ID
+6 - Add a patient charge
+7 - Pay a patient bill
+8 - Update a doctor's specialization
+0 - Exit
+Choose an option: Enter patient ID: Enter payment amount: Error: payment rejected, balance is still 4000.0
+
+===== Hospital Management System =====
+1 - Display all patients
+2 - Display all doctors
+3 - Display departments and their doctors
+4 - Display appointments and their details
+5 - Find a person by ID
+6 - Add a patient charge
+7 - Pay a patient bill
+8 - Update a doctor's specialization
+0 - Exit
+Choose an option: Enter patient ID: Enter charge amount: Error: charge rejected, balance is still 4000.0
+
+===== Hospital Management System =====
+1 - Display all patients
+2 - Display all doctors
+3 - Display departments and their doctors
+4 - Display appointments and their details
+5 - Find a person by ID
+6 - Add a patient charge
+7 - Pay a patient bill
+8 - Update a doctor's specialization
+0 - Exit
+Choose an option: Enter patient ID: Enter charge amount: Error: charge rejected, balance is still 4000.0
+
+===== Hospital Management System =====
+1 - Display all patients
+2 - Display all doctors
+3 - Display departments and their doctors
+4 - Display appointments and their details
+5 - Find a person by ID
+6 - Add a patient charge
+7 - Pay a patient bill
+8 - Update a doctor's specialization
+0 - Exit
+Choose an option: Enter patient ID: Enter charge amount: Error: charge rejected, balance is still 4000.0
+
+===== Hospital Management System =====
+1 - Display all patients
+2 - Display all doctors
+3 - Display departments and their doctors
+4 - Display appointments and their details
+5 - Find a person by ID
+6 - Add a patient charge
+7 - Pay a patient bill
+8 - Update a doctor's specialization
+0 - Exit
+Choose an option: Enter patient ID: Enter payment amount: Error: payment rejected, balance is still 4000.0
+
+===== Hospital Management System =====
+1 - Display all patients
+2 - Display all doctors
+3 - Display departments and their doctors
+4 - Display appointments and their details
+5 - Find a person by ID
+6 - Add a patient charge
+7 - Pay a patient bill
+8 - Update a doctor's specialization
+0 - Exit
+Choose an option: Enter patient ID: Error: no patient with ID 99.
+
+===== Hospital Management System =====
+1 - Display all patients
+2 - Display all doctors
+3 - Display departments and their doctors
+4 - Display appointments and their details
+5 - Find a person by ID
+6 - Add a patient charge
+7 - Pay a patient bill
+8 - Update a doctor's specialization
+0 - Exit
+Choose an option: Error: invalid menu input, enter a number from 0 to 8.
+
+===== Hospital Management System =====
+1 - Display all patients
+2 - Display all doctors
+3 - Display departments and their doctors
+4 - Display appointments and their details
+5 - Find a person by ID
+6 - Add a patient charge
+7 - Pay a patient bill
+8 - Update a doctor's specialization
+0 - Exit
+Choose an option: Error: unknown menu option 42.
+
+===== Hospital Management System =====
+1 - Display all patients
+2 - Display all doctors
+3 - Display departments and their doctors
+4 - Display appointments and their details
+5 - Find a person by ID
+6 - Add a patient charge
+7 - Pay a patient bill
+8 - Update a doctor's specialization
+0 - Exit
+Choose an option: Enter doctor ID: Enter new specialization: Success: Dr. Arman Kassymov (Electrophysiology)
+
+===== Hospital Management System =====
+1 - Display all patients
+2 - Display all doctors
+3 - Display departments and their doctors
+4 - Display appointments and their details
+5 - Find a person by ID
+6 - Add a patient charge
+7 - Pay a patient bill
+8 - Update a doctor's specialization
+0 - Exit
+Choose an option: Appointment: Aigerim Nurlanova -> Dr. Arman Kassymov (Electrophysiology)
+ID: 1 | Name: Aigerim Nurlanova | Age: 29
+   Patient code: P-1 | Diagnosis: Flu | Outstanding balance: 4000.0
+ID: 4 | Name: Arman Kassymov | Age: 41
+   Doctor code: D-4 | Specialization: Electrophysiology | Salary: 650000.0
+   Date: 2026-12-10 | Time: 09:30 | Room: Room 101
+Appointment: Dias Serikov -> Dr. Laura Bekova (Neurology)
+ID: 2 | Name: Dias Serikov | Age: 45
+   Patient code: P-2 | Diagnosis: Hypertension | Outstanding balance: 12000.0
+ID: 5 | Name: Laura Bekova | Age: 36
+   Doctor code: D-5 | Specialization: Neurology | Salary: 720000.0
+   Date: 2026-12-11 | Time: 11:00 | Room: Room 204
+Appointment: Madina Abenova -> Dr. Timur Zhaksylykov (Orthopedics)
+ID: 3 | Name: Madina Abenova | Age: 17
+   Patient code: P-3 | Diagnosis: Fractured wrist | Outstanding balance: 3500.0
+ID: 6 | Name: Timur Zhaksylykov | Age: 52
+   Doctor code: D-6 | Specialization: Orthopedics | Salary: 800000.0
+   Date: 2026-12-12 | Time: 14:15 | Room: Room 310
+
+===== Hospital Management System =====
+1 - Display all patients
+2 - Display all doctors
+3 - Display departments and their doctors
+4 - Display appointments and their details
+5 - Find a person by ID
+6 - Add a patient charge
+7 - Pay a patient bill
+8 - Update a doctor's specialization
+0 - Exit
+Choose an option: Enter doctor ID: Enter new specialization: Error: specialization cannot be blank, it is still Electrophysiology
+
+===== Hospital Management System =====
+1 - Display all patients
+2 - Display all doctors
+3 - Display departments and their doctors
+4 - Display appointments and their details
+5 - Find a person by ID
+6 - Add a patient charge
+7 - Pay a patient bill
+8 - Update a doctor's specialization
+0 - Exit
+Choose an option: Enter doctor ID: Error: no doctor with ID 77.
+
+===== Hospital Management System =====
+1 - Display all patients
+2 - Display all doctors
+3 - Display departments and their doctors
+4 - Display appointments and their details
+5 - Find a person by ID
+6 - Add a patient charge
+7 - Pay a patient bill
+8 - Update a doctor's specialization
+0 - Exit
+Choose an option: Goodbye!
